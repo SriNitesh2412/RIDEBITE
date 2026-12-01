@@ -1,25 +1,17 @@
-# RideBite — GitHub Pages loading fix
+RIDEBITE — NO FIREBASE VERSION
 
-This ZIP contains a replacement `index.html` that uses relative paths for GitHub
-Pages project sites.
+This is a static front-end demo. It does not connect to Firebase or any backend.
+It does not require login, database setup, API keys, or payment credentials.
 
-## How to use it
+UPLOAD TO GITHUB
+1. Extract this ZIP on your computer.
+2. Open your GitHub repository.
+3. Upload index.html, styles.css, app.js, and README.txt to the repository root.
+4. Commit the files.
+5. In Settings > Pages, select Deploy from a branch, branch main, folder /(root).
+6. Wait for deployment and open your GitHub Pages website.
 
-1. Extract this ZIP.
-2. Open your GitHub repository: `SriNitesh2412/RIDEBITE`.
-3. Open the repository's **main** branch.
-4. Choose **Add file → Upload files**.
-5. Upload the included `index.html` to the repository root.
-6. If GitHub asks whether to replace the existing `index.html`, confirm.
-7. Commit the change.
-8. In **Settings → Pages**, use branch `main` and folder `/(root)`.
-9. Wait for deployment, then open:
-   https://sriniths2412.github.io/RIDEBITE/
-
-Keep `app.js` and `styles.css` in the same root folder as `index.html`.
-
-The replacement page expects the app script to mount its interface inside
-`<div id="app">`. It also provides a `#toast` element. If your existing
-`app.js` expects different HTML element IDs, those IDs must match the script.
-This file fixes asset paths; it does not configure Firebase. Your Firebase
-web-app configuration in `app.js` must contain your real project values.
+IMPORTANT
+- Upload all three website files together: index.html, styles.css, app.js.
+- This is a front-end demonstration only. Cart and ride preview work in the browser,
+  but no real order, payment, login, rider dispatch, or delivery booking is performed.

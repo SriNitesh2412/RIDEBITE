@@ -2,21 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="RideBite — food delivery and bike rides in one place.">
-  <title>RideBite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>RideBite — Food & Rides</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div id="app">
-    <main style="font-family:Arial,sans-serif;max-width:720px;margin:12vh auto;padding:24px;text-align:center">
-      <h1>RideBite</h1>
-      <p>Loading RideBite…</p>
-      <p>If this message stays here, check that <code>app.js</code> is in the same GitHub folder as <code>index.html</code>.</p>
-    </main>
-  </div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span> RideBite</a>
+    <nav><a href="#food">Food</a><a href="#rides">Bike taxi</a><a href="#how">How it works</a></nav>
+    <button class="cart-button" id="cartButton">Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ONE APP. TWO WAYS TO GO.</p>
+        <h1>Good food.<br><span>Quick rides.</span></h1>
+        <p class="hero-text">Order your favourite meals or book a bike ride. Simple, quick and all in one place.</p>
+        <div class="hero-actions"><a class="primary" href="#food">Order food</a><a class="secondary" href="#rides">Book a ride</a></div>
+        <p class="demo-note">Demo website · No account or Firebase connection required</p>
+      </div>
+      <div class="hero-art"><div class="art-circle">🍔</div><div class="art-bike">🏍️</div><div class="art-label">FOOD + RIDES</div></div>
+    </section>
+
+    <section class="section" id="food">
+      <div class="section-heading"><div><p class="eyebrow">FRESH PICKS</p><h2>Popular food</h2></div><span class="muted">Choose a dish to add it to your cart</span></div>
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="ride-panel" id="rides">
+      <div><p class="eyebrow">GET THERE FASTER</p><h2>Your ride is a few taps away.</h2><p>Enter your pickup and destination to preview a bike-taxi booking.</p></div>
+      <form id="rideForm" class="ride-form">
+        <label>Pickup location<input id="pickup" required placeholder="e.g. College main gate"></label>
+        <label>Drop location<input id="drop" required placeholder="e.g. Central bus stand"></label>
+        <button class="primary" type="submit">Preview bike ride</button>
+        <p id="rideResult" class="result" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section how" id="how"><p class="eyebrow">SIMPLE BY DESIGN</p><h2>How RideBite works</h2><div class="steps"><article><b>01</b><h3>Choose</h3><p>Pick a meal or enter your ride locations.</p></article><article><b>02</b><h3>Review</h3><p>Check your cart or ride preview.</p></article><article><b>03</b><h3>You're set</h3><p>This demo shows the flow without taking payments or placing real orders.</p></article></div></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">R</span> RideBite</a><span>Demo project · No Firebase · No backend</span></footer>
+  <dialog id="cartDialog"><div class="dialog-head"><h2>Your cart</h2><button id="closeCart" class="close">✕</button></div><div id="cartItems"></div><div class="cart-total"><b>Total</b><strong id="cartTotal">₹0</strong></div><button id="demoCheckout" class="primary full">Demo checkout</button><p class="muted small">Demo only — no payment or real order will be made.</p></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
